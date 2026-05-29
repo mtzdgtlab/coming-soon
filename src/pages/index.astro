@@ -1,0 +1,191 @@
+---
+const deadline = new Date('2026-06-13T00:00:00');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <title>Coming Soon</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="author" content="Israel Martinez" />
+    <meta name="keywords" content="Coming soon, under Construction" />
+    <meta name="description" content="Coming Soon" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <div id="body-wrap">
+      <div class="container">
+        <header id="header">
+          <div class="logo">
+            <img src="/images/logo.png" alt="logo" />
+          </div>
+        </header>
+
+        <div class="main-content light">
+          <div class="page-title">
+            <h1>Coming Soon</h1>
+
+            <div id="countdown-clock" data-deadline={deadline.toISOString()}>
+              <div class="time">
+                <span class="days"></span>
+                <small>Days</small>
+              </div>
+              <div class="time">
+                <span class="hours"></span>
+                <small>Hours</small>
+              </div>
+              <div class="time">
+                <span class="minutes"></span>
+                <small>Minutes</small>
+              </div>
+              <div class="time">
+                <span class="seconds"></span>
+                <small>Seconds</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer id="footer" class="light">
+          <div class="copyright">
+            <p>
+              Copyright &copy; by
+              <a href="https://delinearte.work" target="_blank">Brillava</a> 2026
+            </p>
+          </div>
+        </footer>
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  body {
+    font-family: 'Roboto', sans-serif;
+    color: #fff;
+    margin: 0;
+    background: url('/images/bg.jpg') no-repeat;
+    background-size: cover;
+    min-height: 100vh;
+  }
+
+  a {
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s all ease-out;
+  }
+
+  a:hover {
+    color: #fff;
+  }
+
+  #body-wrap {
+    padding: 100px 20px;
+  }
+
+  .container {
+    margin: 50px auto;
+    width: 100%;
+    text-align: center;
+  }
+
+  header#header {
+    margin-bottom: 120px;
+  }
+
+  .main-content h1 {
+    font-size: 3em;
+    font-weight: 800;
+    margin-bottom: 0;
+  }
+
+  #countdown-clock {
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    margin: 50px;
+  }
+
+  #countdown-clock > .time {
+    background: rgba(137, 137, 137, 0.3);
+    border-radius: 10px;
+    padding: 20px;
+    margin-right: 10px;
+  }
+
+  #countdown-clock .time > span {
+    font-weight: 700;
+  }
+
+  #countdown-clock .time small {
+    padding-top: 5px;
+    font-size: 12px;
+    text-transform: uppercase;
+    display: block;
+  }
+
+  .copyright {
+    color: #aaa;
+  }
+
+  @media (max-width: 768px) {
+    header#header {
+      margin-bottom: 50px;
+    }
+
+    #body-wrap {
+      padding: 0px 20px;
+    }
+
+    #countdown-clock > .time {
+      padding: 14px;
+    }
+  }
+</style>
+
+<script>
+  function getTimeRemaining(endtime: number) {
+    const total = endtime - Date.now();
+    const seconds = Math.floor((total / 1000) % 60);
+    const minutes = Math.floor((total / 1000 / 60) % 60);
+    const hours = Math.floor((total / (1000 * 60 * 60)) % 24);
+    const days = Math.floor(total / (1000 * 60 * 60 * 24));
+    return { total, days, hours, minutes, seconds };
+  }
+
+  function initializeClock(id: string, endtime: number) {
+    const clock = document.getElementById(id);
+    if (!clock) return;
+    const daysSpan = clock.querySelector('.days');
+    const hoursSpan = clock.querySelector('.hours');
+    const minutesSpan = clock.querySelector('.minutes');
+    const secondsSpan = clock.querySelector('.seconds');
+
+    function updateClock() {
+      const t = getTimeRemaining(endtime);
+      if (daysSpan) daysSpan.innerHTML = String(Math.max(0, t.days));
+      if (hoursSpan) hoursSpan.innerHTML = ('0' + Math.max(0, t.hours)).slice(-2);
+      if (minutesSpan) minutesSpan.innerHTML = ('0' + Math.max(0, t.minutes)).slice(-2);
+      if (secondsSpan) secondsSpan.innerHTML = ('0' + Math.max(0, t.seconds)).slice(-2);
+      if (t.total <= 0) clearInterval(timeinterval);
+    }
+
+    updateClock();
+    const timeinterval = setInterval(updateClock, 1000);
+  }
+
+  const clockEl = document.getElementById('countdown-clock');
+  const deadline = clockEl?.dataset.deadline;
+  if (deadline) {
+    initializeClock('countdown-clock', Date.parse(deadline));
+  }
+</script>
